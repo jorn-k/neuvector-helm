@@ -363,6 +363,10 @@ cve:
         pemFile: cert.pem
         caFile: ca.cert # must be the same CA for all internal.
 
+# docker is default runtime. 
+# note runtime options further below 
+# if this is not the case for your environment.
+
 docker:
   path: /var/run/docker.sock
 
@@ -376,6 +380,7 @@ resources: {}
 
 k3s:
   enabled: false
+  # set to 'true' for K3s or RKE implementations
   runtimePath: /run/k3s/containerd/containerd.sock
 
 bottlerocket:
