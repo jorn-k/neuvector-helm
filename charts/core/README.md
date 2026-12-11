@@ -171,6 +171,7 @@ Parameter | Description | Default | Notes
 `controller.internal.certificate.keyFile` | Set PEM format key file for custom controller internal certificate | `tls.key` |
 `controller.internal.certificate.pemFile` | Set PEM format certificate file for custom controller internal certificate | `tls.crt` |
 `controller.internal.certificate.caFile` | Set CA certificate file for controller custom internal certificate | `ca.crt` |
+`controller.internal.certificate.mountAsDirectory` | Mount the custom internal certificate secret as a directory instead of per-file `subPath` mounts, so the files are refreshed in running pods when the secret changes. The component must reload the files to use a change; otherwise it still needs a restart | `false` |
 `controller.certupgrader.env` | User-defined environment variables. | `[]` |
 `controller.certupgrader.schedule` | cert upgrader schedule.  Leave empty to disable | `` |
 `controller.certupgrader.priorityClassName` | cert upgrader priorityClassName. Must exist prior to helm deployment. Leave empty to disable. | `nil` |
@@ -195,6 +196,7 @@ Parameter | Description | Default | Notes
 `enforcer.internal.certificate.keyFile` | Set PEM format key file for custom enforcer internal certificate | `tls.key` |
 `enforcer.internal.certificate.pemFile` | Set PEM format certificate file for custom enforcer internal certificate | `tls.crt` |
 `enforcer.internal.certificate.caFile` | Set CA certificate file for enforcer custom internal certificate | `ca.crt` |
+`enforcer.internal.certificate.mountAsDirectory` | Mount the custom internal certificate secret as a directory instead of per-file `subPath` mounts, so the files are refreshed in running pods when the secret changes. The component must reload the files to use a change; otherwise it still needs a restart | `false` |
 `manager.enabled` | If true, create manager | `true` |
 `manager.image.repository` | manager image repository | `neuvector/manager` |
 `manager.image.imagePullPolicy` | manager image pull policy | `IfNotPresent` |

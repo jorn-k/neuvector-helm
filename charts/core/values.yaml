@@ -175,6 +175,7 @@ controller:
       keyFile: tls.key
       pemFile: tls.crt
       caFile: ca.crt # must be the same CA for all internal.
+      mountAsDirectory: false # mount the secret as a directory instead of per-file subPath mounts, so Kubernetes refreshes the files in running pods. The component must reload the files to use a change; otherwise it still needs a restart
   federation:
     mastersvc:
       type:
@@ -370,6 +371,7 @@ enforcer:
       keyFile: tls.key
       pemFile: tls.crt
       caFile: ca.crt # must be the same CA for all internal.
+      mountAsDirectory: false # mount the secret as a directory instead of per-file subPath mounts, so Kubernetes refreshes the files in running pods. The component must reload the files to use a change; otherwise it still needs a restart
   securityContext:
     privileged: true
 manager:

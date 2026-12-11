@@ -149,7 +149,11 @@ spec:
             - mountPath: /var/nv_debug
               name: nv-debug
               readOnly: false
-          {{- if or .Values.internal.certmanager.enabled .Values.enforcer.internal.certificate.secret }}
+          {{- if and (or .Values.internal.certmanager.enabled .Values.enforcer.internal.certificate.secret) .Values.enforcer.internal.certificate.mountAsDirectory }}
+            - mountPath: /etc/neuvector/certs/internal/
+              name: internal-cert
+              readOnly: true
+          {{- else if or .Values.internal.certmanager.enabled .Values.enforcer.internal.certificate.secret }}
             - mountPath: /etc/neuvector/certs/internal/cert.key
               subPath: {{ .Values.enforcer.internal.certificate.keyFile }}
               name: internal-cert
@@ -204,6 +208,15 @@ spec:
         - name: internal-cert
           secret:
             secretName: {{ .Values.enforcer.internal.certificate.secret | default .Values.internal.certmanager.secretname }}
+      {{- if .Values.enforcer.internal.certificate.mountAsDirectory }}
+            items:
+              - key: {{ .Values.enforcer.internal.certificate.keyFile }}
+                path: cert.key
+              - key: {{ .Values.enforcer.internal.certificate.pemFile }}
+                path: cert.pem
+              - key: {{ .Values.enforcer.internal.certificate.caFile }}
+                path: ca.cert
+      {{- end }}
       {{- else if and .Values.internal.autoRotateCert (not $pre540) }}
         - name: internal-cert-dir
           emptyDir:

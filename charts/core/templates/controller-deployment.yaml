@@ -244,7 +244,11 @@ spec:
               readOnly: true
           {{- else }}
           {{- end }}
-          {{- if or .Values.internal.certmanager.enabled .Values.controller.internal.certificate.secret }} 
+          {{- if and (or .Values.internal.certmanager.enabled .Values.controller.internal.certificate.secret) .Values.controller.internal.certificate.mountAsDirectory }}
+            - mountPath: /etc/neuvector/certs/internal/
+              name: internal-cert
+              readOnly: true
+          {{- else if or .Values.internal.certmanager.enabled .Values.controller.internal.certificate.secret }} 
             - mountPath: /etc/neuvector/certs/internal/cert.key
               subPath: {{ .Values.controller.internal.certificate.keyFile }}
               name: internal-cert
@@ -327,6 +331,15 @@ spec:
         - name: internal-cert
           secret:
             secretName: {{ .Values.controller.internal.certificate.secret | default .Values.internal.certmanager.secretname }}
+      {{- if .Values.controller.internal.certificate.mountAsDirectory }}
+            items:
+              - key: {{ .Values.controller.internal.certificate.keyFile }}
+                path: cert.key
+              - key: {{ .Values.controller.internal.certificate.pemFile }}
+                path: cert.pem
+              - key: {{ .Values.controller.internal.certificate.caFile }}
+                path: ca.cert
+      {{- end }}
       {{- else if and .Values.internal.autoRotateCert (not $pre540) }}
         - name: internal-cert-dir
           emptyDir:
